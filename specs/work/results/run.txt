@@ -1,0 +1,47 @@
+Рабочий каталог для всех команд — корень LXMF.
+PYTHONPATH=.:../Reticulum python3 -B specs/work/checks/check.py --generate
+LXMF/__init__.py 1.3.2
+../Reticulum/RNS/__init__.py 1.6.2
+3.8.10 openssl, PyCA 46.0.1
+OK 75 vectors ack addr announce batch frame get legacy offer paper pnannounce pnreceive policy receipt receive resource seal signature size stamp ticket work
+exit 0
+PYTHONPATH=.:../Reticulum python3 -B specs/work/checks/check.py
+LXMF/__init__.py 1.3.2
+../Reticulum/RNS/__init__.py 1.6.2
+3.8.10 openssl, PyCA 46.0.1
+OK 75 vectors ack addr announce batch frame get legacy offer paper pnannounce pnreceive policy receipt receive resource seal signature size stamp ticket work
+exit 0
+python3 -B specs/work/checks/audit.py
+OK 29 claims, 75 vectors, sources, links, paths
+exit 0
+
+Повтор после LX-01…LX-05. Корень LXMF, временный HOME.
+При разработке теста два запуска --generate завершились с кодом 1 до записи векторов. Исправлены выбор модуля для подмены LXMFStore и инициализация from_static_only в оснастке.
+export HOME=$(mktemp -d) PYTHONPATH=.:../Reticulum
+python3 -B specs/work/checks/check.py --generate
+LXMF/__init__.py 1.3.2
+../Reticulum/RNS/__init__.py 1.6.2
+3.8.10 openssl, PyCA 46.0.3
+OK 85 vectors ack addr announce batch discovery download frame get legacy offer paper pnannounce pnreceive policy receipt receive resource retry seal signature size stamp ticket work
+exit 0
+python3 -B specs/work/checks/check.py
+LXMF/__init__.py 1.3.2
+../Reticulum/RNS/__init__.py 1.6.2
+3.8.10 openssl, PyCA 46.0.3
+OK 85 vectors ack addr announce batch discovery download frame get legacy offer paper pnannounce pnreceive policy receipt receive resource retry seal signature size stamp ticket work
+exit 0
+python3 -B specs/work/checks/audit.py
+OK 29 claims, 85 vectors, sources, links, paths
+exit 0
+python3 -B review/check.py
+direct 127 5ebdbdaacf32556a138b7abfab6f3014122ed4fa9f96176e585fb582139b3973 trailing nil: four False, five True
+store 4.296875 configured 5.25 -> 13.0 valid at 4.25, rejected at 12
+announce 100 stored 0 price 22
+announce 90 stored 90 price 21
+announce 89 stored 90 price 21
+download PR_PATH_REQUESTED -> cancel -> PR_IDLE -> PR_NO_PATH
+0xf5 for B -> cancel(A), B still SENDING
+cancel -> CANCELLED -> late propagation callback -> SENT
+offer True -> COMPLETE -> 2 stored -> overlapping wants/haves -> 1 returned
+DIRECT callbacks CANCELLED -> DELIVERED
+exit 0
